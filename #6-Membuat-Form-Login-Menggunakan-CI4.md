@@ -76,11 +76,64 @@
   template login form. Kemudian setelah membuat folder **template**, downloadlah template login form sembarang, untuk project ini yang digunakan yaitu 
   dari stisla **(https://getstisla.com/)**. Jika sudah pindahkan lima folder teratas ke dalam folder **template** seperti berikut.
 
+  ![7](https://user-images.githubusercontent.com/62317240/86893825-6971aa00-c12c-11ea-8d01-84fa5159e76c.PNG)  
+
   ![20](https://user-images.githubusercontent.com/62317240/86846905-b0808080-c0d5-11ea-9674-d0301303f963.PNG)
 
   ![21](https://user-images.githubusercontent.com/62317240/86846867-a3639180-c0d5-11ea-805d-41bf94f16a06.PNG)
 
-* Kembali ke teks editor pilihlah folder **app/Config/Views**, pada **Views** buatlah folder dengan nama **templates** yang mana disini akan berisi beberapa file. Setelah itu kita buat file didalam folder tersebut { content.php, footer.php, header.php, wrapper.php }. Jadi didalam folder { templates } terdapat 4 file php yaitu { header, content, footer, dan wrapper }. Seperti contoh berikut ini :
+* Kembali ke teks editor pilihlah folder **app/Config/Views**, pada **Views** buatlah folder dengan nama **templates** yang mana disini akan berisi file 
+  **content.php, footer.php, header.php, wrapper.php** seperti gambar berikut.
+
+  ![22](https://user-images.githubusercontent.com/62317240/86893600-10a21180-c12c-11ea-9806-924b01b2f1ba.PNG)
+
+* Masih pada folder **Views**, buatlah 2 file baru yaitu **login.php dan register.php**. Yang mana code dalam file ini nantinya akan dipanggil untuk 
+  menjadi tampilan awal login form dan register.
+
+  ![23](https://user-images.githubusercontent.com/62317240/86895401-9a52de80-c12e-11ea-94f6-0a0369c0adc3.PNG)
+
+* Pada langkah ini kita akan membuat tampilan **Login Form**. Pertama bukalah folder **public/template/pages** kemudian pilihlah file **auth- 
+  login.html**, script code pada file ini adalah untuk membuat tampilan login form.
+
+  ![24](https://user-images.githubusercontent.com/62317240/86896025-89ef3380-c12f-11ea-8567-bc1590ec2d90.PNG)
+
+* Copylah semua script code yang ada di file **auth-login.html**, kemudian paste di **app/Config/Views** pada file **login.php** seperti berikut.
+
+  ![25](https://user-images.githubusercontent.com/62317240/86899985-ec96fe00-c134-11ea-9c74-0066cbd0dafd.PNG)
+
+* Setelah itu copylah script code pada **line 1-18** dari file **login.php**, kemudian bukalah file **header.php** dan pastekan code tersebut seperti 
+  gambar berikut.
+
+  ![26](https://user-images.githubusercontent.com/62317240/86900412-82cb2400-c135-11ea-8db4-8bb6b24b8098.PNG)
+
+* Pada langkah ini copylah dari file **login.php** dari **line 101 -117**, bukalah file **footer.php** dan pastekan codenya ke dalam file **footer.php** 
+  seperti berikut.
+
+  ![27](https://user-images.githubusercontent.com/62317240/86900995-38967280-c136-11ea-8f51-22765569d305.PNG)
+
+* Pada beberapa langkah sebelumnya sudah dibagi menjadi 3 bagian dalam login form yaitu **header** untuk bagian atas, **login** untuk body, dan 
+  **footer** untuk bagian bawah. Selanjutnya bukalah folder **Controllers** lalu buatlah file **user.php** yang mana fungsi dari file ini adalah sebagai 
+  controllers.
+
+  ![28](https://user-images.githubusercontent.com/62317240/86901459-d4c07980-c136-11ea-8797-96f14436f796.PNG)
+
+* Kemudian beralih ke dalam folder **Views/templates/content.php**. Isilah script code seperti berikut ke dalam file **content.php**.
+
+  ![29](https://user-images.githubusercontent.com/62317240/86902348-09810080-c138-11ea-8515-6adf8ba555c9.PNG)
+
+* Beralih menuju pada file **wrapper.php**, tambahkanlah script code seperti berikut.
+
+  ![30](https://user-images.githubusercontent.com/62317240/86902871-bc515e80-c138-11ea-8f14-7ab0acf3ec29.PNG)
+
+* Kembali lagi kedalam folder **Controllers/User.php**, tambahkanlah script code seperti berikut dimana fungsi dari script code tersebut digunakan untuk 
+  mengatur data yang akan tampil.
+
+  ![31](https://user-images.githubusercontent.com/62317240/86903982-43eb9d00-c13a-11ea-97be-a6c5be98945d.PNG)
+
+* Kemudian buka folder **Config** dan pilih file **router.php**. Ubahlah file pada line ke 19 dan 33 dari **Home** menjadi **User** disini penggantian Controllers dilakukan karena fungsi tampil sudah dibuat didalam file User.php
+
+
+
 
 
 
