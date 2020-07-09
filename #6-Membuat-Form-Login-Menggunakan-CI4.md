@@ -130,10 +130,75 @@
 
   ![31](https://user-images.githubusercontent.com/62317240/86903982-43eb9d00-c13a-11ea-97be-a6c5be98945d.PNG)
 
-* Kemudian buka folder **Config** dan pilih file **router.php**. Ubahlah file pada line ke 19 dan 33 dari **Home** menjadi **User** disini penggantian Controllers dilakukan karena fungsi tampil sudah dibuat didalam file User.php
+* Kemudian buka folder **Config** dan pilih file **routes.php**. Ubahlah file pada line ke **19** dan **33** dari **Home** menjadi **User** disini 
+  penggantian **Controllers** dilakukan karena fungsi tampil sudah dibuat didalam file **user.php**.
 
+  ![32](https://user-images.githubusercontent.com/62317240/86983938-6374db00-c1b7-11ea-9737-106e8f73cbc9.PNG)
 
+* Bukalah file **header.php**, lalu buatlah link_url untuk menyesuaikan file yang berada di folder lain seperti pada **line 14** dan **15**. Kemudian 
+  gantilah script code dengan **href="<?= base_url('template') ?>** dimana maksud dari link url untuk menyamakan data yang berada di folder 
+  **template** agar sesuai dengan **css** ataupun **js** nya.
 
+  ![33](https://user-images.githubusercontent.com/62317240/86984345-8b187300-c1b8-11ea-9757-77f7e134256c.PNG)
+
+* Bukalah file **footer.php**, lalu buatlah link_url untuk menyesuaikan file yang berada di folder lain seperti pada **line 12** dan **13**. Kemudian 
+  gantilah script code dengan **href="<?= base_url('template') ?>**, dimana maksud dari link url adalah untuk  menyamakan data yang berada di folder 
+  **template** agar sesuai dengan **css** ataupun **js** nya.
+
+  ![36](https://user-images.githubusercontent.com/62317240/86984749-a2a42b80-c1b9-11ea-8452-76f5dda583ed.PNG)
+
+* Jika sudah sesuai maka cobalah mengakses **localhost:8080** untuk melihat tampilan dari file codingan login form seperti gambar berikut.
+
+  ![39](https://user-images.githubusercontent.com/62317240/86984927-1cd4b000-c1ba-11ea-8f64-fb35c0e18cb0.PNG)
+
+* Selanjutnya buatlah menu register, pertama pilihlah file **auth-register.html** yang berada dalam folder **Public/pages**. Kemudian salinlah seluruh 
+  script code dan pastekan ke dalam file **register.php** dalam folder **app/Views** seperti gambar berikut.
+
+  ![40](https://user-images.githubusercontent.com/62317240/86985146-b69c5d00-c1ba-11ea-81ea-5c09b86dca1e.PNG)
+
+* Setelah semua script code di salin, maka hapuslah bagian **header** dan **footernya** dikarenakan bagian **header** dan **footer** tadi sudah dibuat 
+  pada file **header.php** dan **footer.php**.
+
+  ![41](https://user-images.githubusercontent.com/62317240/86985311-2d395a80-c1bb-11ea-9bbc-1f7f808349ab.PNG)
+
+  ![42](https://user-images.githubusercontent.com/62317240/86985304-2ad70080-c1bb-11ea-9ed8-f51f6d078a46.PNG)
+
+  ![43](https://user-images.githubusercontent.com/62317240/86985307-2ca0c400-c1bb-11ea-9bce-87b73ec503ba.PNG)
+
+* Bukalah folder **Controllers** kemudian tambahkan script code berikut pada file **user.php**. Penambahan method ini berfungsi agar dapat menampilkan 
+  menu register yang sudah dibuat.
+
+  ![47](https://user-images.githubusercontent.com/62317240/86985694-0b8ca300-c1bc-11ea-9adc-164bf2b6dc24.PNG)
+
+* Setelah selesai cobalah mengaksenya dengan **localhost/ci4/public/user/register.php** , nanti akan muncul tampilan seperti berikut ini. Jika b 
+  tampilannya tidak sesuai bisa diatur sendiri sesuai dengan keinginan dalam folder **app/config/Views/register.php**.
+
+  ![50](https://user-images.githubusercontent.com/62317240/86986016-cfa60d80-c1bc-11ea-93dc-5b577a5cd6a4.PNG)
+
+* Kemudian buatlah link url untuk pindah dari login form ke menu register jadi ketika di dalam menu login cukup menekan **Create Account** untuk secara 
+  otomatis pindah ke laman register.
+
+  ![1](https://user-images.githubusercontent.com/62317240/86988596-ccae1b80-c1c2-11ea-839c-1fdebeb7ac99.PNG)
+
+* Caranya adalah dengan menambahkan sedikit script code **href="<?= base_url('user/register')?>"** pada bagian **Create Account** dalam file 
+  **login.php**. Tujuan dari menambahkan script code tersebut agar ketika mengklik **Create Account** maka akan secara otomatis berpindah ke laman 
+  menu register.
+
+  ![2](https://user-images.githubusercontent.com/62317240/86988994-a6d54680-c1c3-11ea-8dc1-3686abd18091.PNG)
+
+* Berikut adalah tampilan ketika berada pada menu login form, lalu ketika mengklik **Create Account** maka akan terhubung atau berpindah secara otomatis 
+  menuju halaman menu register.
+
+  ![1](https://user-images.githubusercontent.com/62317240/86988596-ccae1b80-c1c2-11ea-839c-1fdebeb7ac99.PNG)
+
+  ![3](https://user-images.githubusercontent.com/62317240/86989162-05022980-c1c4-11ea-8d74-98910eb729ab.PNG)
+
+* Selanjutnya yaitu membuat login form terhubung ke database. Karena pada template tidak ada **name** pada tombol button, maka berilah **name** terlebih 
+  dahulu. Untuk script code nya cukup dengan **name=”login” ** seperti berikut.
+
+  ![4](https://user-images.githubusercontent.com/62317240/86989737-4810cc80-c1c5-11ea-9a05-c62694df8cde.PNG)
+
+* Kemudian ceklah apakah tombol button berfungsi dengan baik ketika mengklik tombol Login . Yaitu dengan memberi code logika { if (isset($_POST[‘login’])) { echo”Tombol berhasil”; ?> } seperti berikut ini :
 
 
 
