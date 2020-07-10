@@ -295,7 +295,7 @@
 
   Maka akan muncul alert yang berisi “localhost:8080 says Wrong Password” seperti contoh berikut.
 
-  
+  ![22](https://user-images.githubusercontent.com/62317240/87128392-bd5dc980-c2b9-11ea-8537-8ac4658158c4.PNG)
 
 * Sekarang cobalah untuk login tapi email yang diinputkan tidak terdaftar dalam database. Disini yang akan diinput yaitu **email = 
   lalakarmela@gmail.com** dan untuk **password = 34567**. Pada langkah ini password yang benar namun email yang diinputkan tidak sesuai yang ada dalam 
@@ -312,6 +312,8 @@
 
 * Kliklah pada button login, maka secara otomatis proses koneksi ke db (database) berjalan dan akan muncul hasilnya pada “localhost:8080/welcome.php”. 
   Tampilan akan beralih ke **welcome.php** jika database benar seperti berikut.
+
+  ![35](https://user-images.githubusercontent.com/62317240/87127967-0eb98900-c2b9-11ea-9161-bfaa849c84e4.PNG)
 
 * Pada langkah ini akan membuat data registrasi tersimpan ke dalam database. Pertama bukalah **app/Models**, kemudian bikin new file dengan nama 
   **M_user.php**, dan masukkan script code seperti berikut.
@@ -343,24 +345,33 @@
 
 * Lalu bukalah menu register pada **localhost/ci4/public/user/register.php**, maka akan muncul tampilan seperti berikut. Kemudian isilah dengan data 
   seperti berikut.
+  * **Firstname = Taylor**
+  * **Lastname = Swift**
+  * **Email = taylorswift@gmail.com**
+  * **Password = taylor123**
+  * **Password Confirmation = taylor123**
 
- Nama depan = Lionel
+  Setelah mengisi data tersebut kemudian kliklah button **Register**. 
+  
+  ![31](https://user-images.githubusercontent.com/62317240/87121201-774e3900-c2ac-11ea-8f7e-e9641b4ee8ff.PNG)
 
- Nama Belakang = Messi
+* Jika pembuatan akun baru berhasil maka akan muncul flashdata/pemberitahuan seperti berikut.
 
- Email = messi10@gmail.com
+  ![32](https://user-images.githubusercontent.com/62317240/87121272-9e0c6f80-c2ac-11ea-81f1-6c8e5a8d37f6.PNG)
 
- Kata Sandi = messi12345
+* Data yang sudah diinputkan ketika melaukan registrasi  juga akan masuk ke dalam database yang dipakai untuk menghubungkan data dengan memasukkan 
+  perintah pada **SQL** yaitu **SELECT * FROM `user`**seperti berikut.
 
- Masukkan Lagi Kata Sandi = messi12345
+  ![33](https://user-images.githubusercontent.com/62317240/87121680-7ff33f00-c2ad-11ea-9f85-4f1befa691dd.PNG)
 
-Setelah mengisi data tersebut kemudian klik button Daftar. 
- 
+* Kemudian cobalah login menggunakan akun yang sudah diregistrasi tadi. Isikanlah **email = taylorswift@gmail.com** dan **password = taylor123** seperti 
+  berikut.
+
+  ![34](https://user-images.githubusercontent.com/62317240/87127836-d3b75580-c2b8-11ea-9d0f-d65cd80112e9.PNG)
+
+* Secara otomatis karena datanya sudah tersimpan kedalam database. Maka akan langsung masuk ke dalam tampilan file **welcome.php** seperti berikut.
+
+  ![35](https://user-images.githubusercontent.com/62317240/87127967-0eb98900-c2b9-11ea-9161-bfaa849c84e4.PNG)
 
 
-
-
-
-
-
-
+  SEKIAN & TERIMA KASIH 👍 
