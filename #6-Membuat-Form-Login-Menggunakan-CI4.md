@@ -198,7 +198,167 @@
 
   ![4](https://user-images.githubusercontent.com/62317240/86989737-4810cc80-c1c5-11ea-9a05-c62694df8cde.PNG)
 
-* Kemudian ceklah apakah tombol button berfungsi dengan baik ketika mengklik tombol Login . Yaitu dengan memberi code logika { if (isset($_POST[‘login’])) { echo”Tombol berhasil”; ?> } seperti berikut ini :
+* Kemudian ceklah apakah tombol button berfungsi dengan baik ketika mengklik tombol Login. Yaitu dengan memberi code logika **if (isset($_POST[‘login’])) 
+  echo”Button Success”; ?>** seperti berikut.
+
+  ![5](https://user-images.githubusercontent.com/62317240/87041235-255dd280-c21c-11ea-96a6-3176c4a564a9.PNG)
+
+* Mulailah mengakses login form, dengan mengisi email dan kata sandinya. Dikarenakan disini belum masuk pada koneksi dengan data yang berada di 
+  database. Jadi datanya bisa sembarang seperti berikut.
+
+  ![6](https://user-images.githubusercontent.com/62317240/87041498-85ed0f80-c21c-11ea-9817-578f0c197bcb.PNG)
+
+* Kliklah button Login, dan lihat di bagian bawah adakah tulisan **Button Success** ini artinya tombol button bisa digunakan dan siap kedalam logika 
+  untuk menghubungkan data ke dalam database seperti berikut.
+
+  ![6](https://user-images.githubusercontent.com/62317240/87049259-f436cf80-c226-11ea-8c9f-a32901fb7bf2.PNG)
+
+* Buatlah file **koneksi.php** terlebih dahulu, disini perintah **mysqli_connect** itu menghubungkan ke **sql** atau **database**. Kemudian 
+  **(“localhost”,”root”,””,”ci4_db”)** itu maksudnya **localhost** karena kita berada di dalam folder htdoc xampp, **root** itu user dari database, yang 
+  kosong itu merupakan password dari database dimana jika ada diisi dan jika tidak ada bisa dikosongkan, dan **ci4_db** itu adalah nama database yang 
+  telah dibuat. Perhatikan gambar berikut.
+
+  ![7](https://user-images.githubusercontent.com/62317240/87062199-f0ab4480-c236-11ea-8d77-bd2b633a985b.PNG)
+
+* Setelah itu buatlah button login dimana ketika diklik maka akan mengakses koneksi yang telah dibuat dilangkah sebelumnya tadi. Yaitu dengan script code 
+  **include"../koneksi.php";} , ../** itu maksudnya letak dari file **koneksi.php** berada diluar folder **Views** seperti gambar berikut.
+
+  ![8](https://user-images.githubusercontent.com/62317240/87066950-92359480-c23d-11ea-8f2f-c1819cf0a85d.PNG)
+
+* Kemudian buatlah variabel inputan data dengan script code **$email = $_POST['email'];$password = $_POST['password'];**, untuk **$email** dan 
+  **$password** merupakan variabel. Kemudian **[‘email’]** dan **[‘password’]** adalah merupakan data yang nantinya akan diinput di login form. Jadi pada 
+  proses ini juga dilakukan penyimpanan data yang berada di **POST** melalui kolom _email_ dan _password_. Untuk script codenya adalah sebagai berikut.
+
+  ![9](https://user-images.githubusercontent.com/62317240/87067495-52bb7800-c23e-11ea-9e04-c30932549fa2.PNG)
+
+* Selanjutnya masuk ke dalam proses pengecekan data yang diinput dengan yang ada di dalam database. Script codenya **$cek_email = mysqli_query( 
+  $conn,"Select * FROM user WHERE email ='$email'");**, pada proses ini terdapat query **select * FROM user Where email =’$email’”** yang mana maksud 
+  dari query ini adalah untuk mengecek dalam tabel user dimana email yang ada di database apakah sama dengan email yang diinputkan pada variabel email.
+
+  ![10](https://user-images.githubusercontent.com/62317240/87068012-2c4a0c80-c23f-11ea-9ca1-2b08d7877cbf.PNG)
+
+* Kemudian adalah proses menghitung row, dimana dalam proses ini jika email yang diinputkan sama dengan yang ada dalam database maka akan diberi nilai = 
+  1, jika email yang diinputkan tidak ada maka akan diberi nilai = 0. Dimana script codenya **$row = mysqli_num_rows($cek_email);** seperti gambar 
+  berikut.
+  
+  ![11](https://user-images.githubusercontent.com/62317240/87070377-e8590680-c242-11ea-8351-5097aba79d62.PNG)
+
+* Lanjut kedalam proses logika pengecekan data didalam row dimana jika data dalam **row == 1** atau ditemukan maka akan lanjut ke dalam proses seleksi 
+  password, dan jika data dalam **row != 1** atau data tidak ditemukan maka akan ada alert/notifikasi bahwa email yang diinputkan salah atau tidak 
+  terdaftar. Untuk script codenya yaitu **if ( $row === 1 ) {} else { //alert username salah echo"<script> alert('Wrong Email or Unregistered Email' 
+  </script>"; }}** seperti gambar berikut.
+
+  ![12](https://user-images.githubusercontent.com/62317240/87071038-ddeb3c80-c243-11ea-90f1-2e92043755e4.PNG)
+
+* Buatlah script code untuk prosedur seleksi password, dengan fungsi **$fetch_password = mysqli_fetch_assoc($cek_email);**, fungsi fetch ini berfungsi 
+  untuk mengambil password dari database. Untuk script codenya adalah seperti berikut.
+
+  ![13](https://user-images.githubusercontent.com/62317240/87071360-505c1c80-c244-11ea-857f-61cf5b128c41.PNG)
+
+* Pada langkah ini lanjut ke perintah untuk mengecek password yang diinput sama atau tidak dengan password yang ada didalam database. Berikut adalah 
+  script codenya **$cek_password = $fetch_password['password'];**.
+
+  ![13](https://user-images.githubusercontent.com/62317240/87071360-505c1c80-c244-11ea-857f-61cf5b128c41.PNG)
+
+* Berlanjut ke logika pengecekan password yang diinput dengan yang ada dalam database, yaitu dengan menambahkan script code **if ( $cek_password <> **
+  **$password ) {echo"<script>alert('Wrong Password')</script>";} else {echo"<script>document,location.href='maxim.php'</script>";}**. Pada langkah ini 
+  jika terdapat **$cek_password <> $password** maka akan secara otomatis menampilkan alert/pemberitahuan bahwa kata sandi yang dimasukkan salah atau 
+  **"Wrong Password"**. Sedangakan jika kata sandi benar maka akan secara otomatis berpindah ke laman welcome.php seperti berikut.
+
+  ![14](https://user-images.githubusercontent.com/62317240/87074361-eeea7c80-c248-11ea-9fdc-b07f0736a8fe.PNG)
+
+* Jika sudah menyelesaikan logika koneksi kedalam database. Sekarang lihatlah terlebih dahulu isi dalam tabel user yang ada pada database. Dengan query 
+  **SELECT * FROM 'user';**, jika query tersebut dieksekusi maka akan menampilkan seluruh data yang ada didalam tabel user seperti berikut.
+
+  ![16](https://user-images.githubusercontent.com/62317240/87076182-92d52780-c24b-11ea-9e00-0f937ea2cef5.PNG)
+  
+  ![15](https://user-images.githubusercontent.com/62317240/87075355-67057200-c24a-11ea-88c0-ba22b7e8b92f.PNG)
+
+  * Data yang ada didalam tabel user yaitu
+    Email = alikagunawan@gmail.com password = 34567
+    Email = delviladisya@gmail.com password = 56789
+    Email = putricindy@gmail.com password = 12345
+  
+* Kemudian akseslah localhost:8080, setelah itu akan muncul tampilan seperti berikut.
+
+  ![17](https://user-images.githubusercontent.com/62317240/87076897-8d2c1180-c24c-11ea-97df-ff62b6229b67.PNG)
+
+* Apablia langsung mengklik tombol login tanpa mengisi data di kolom email dan kata sandi, maka akan muncul peringatan atau red alert untuk wajib 
+  melakukan pengisian email dan kata sandi seperti berikut.
+
+  ![18](https://user-images.githubusercontent.com/62317240/87077315-24916480-c24d-11ea-91f0-d8f4e37676ff.PNG)
+
+* Kemudian sekarang cobalah mengisi data dengan kata sandi yang salah. Disini yang akan digunakan adalah **email = putricindy@gmail.com** dan menggunakan 
+  **password = 12345** seperti berikut.
+
+  ![19](https://user-images.githubusercontent.com/62317240/87077899-05470700-c24e-11ea-8d1c-58d9e742402d.PNG)
+
+  Maka akan muncul alert yang berisi “localhost:8080 says Wrong Password” seperti contoh berikut.
+
+  
+
+* Sekarang cobalah untuk login tapi email yang diinputkan tidak terdaftar dalam database. Disini yang akan diinput yaitu **email = 
+  lalakarmela@gmail.com** dan untuk **password = 34567**. Pada langkah ini password yang benar namun email yang diinputkan tidak sesuai yang ada dalam 
+  database seperti berikut.
+
+  ![21](https://user-images.githubusercontent.com/62317240/87081679-f7948000-c253-11ea-831f-d22cdf5ed757.PNG)
+
+  Maka akan muncul alert yang berisi “localhost:8080 says Wrong Email or Unregistered Email” seperti contoh berikut.
+
+  ![20](https://user-images.githubusercontent.com/62317240/87077929-12fc8c80-c24e-11ea-8910-b4aa752b6297.PNG)
+
+* Kemudian akan mencoba login dengan data yang benar dan yang ada didalam database. Data yang digunakan yaitu **email = delviladisya@gmail.com** dan 
+  **password = 56789** seperti berikut.
+
+* Kliklah pada button login, maka secara otomatis proses koneksi ke db (database) berjalan dan akan muncul hasilnya pada “localhost:8080/welcome.php”. 
+  Tampilan akan beralih ke **welcome.php** jika database benar seperti berikut.
+
+* Pada langkah ini akan membuat data registrasi tersimpan ke dalam database. Pertama bukalah **app/Models**, kemudian bikin new file dengan nama 
+  **M_user.php**, dan masukkan script code seperti berikut.
+
+  ![25](https://user-images.githubusercontent.com/62317240/87083903-8e167080-c257-11ea-8f4b-2e1804489329.PNG)
+
+* Lalu tambahkanlah script code pada file **user.php** dengan **use CodeIgniter\Controller; use App\Models\M_user;** seperti gambar berikut.
+
+  ![26](https://user-images.githubusercontent.com/62317240/87084030-c0c06900-c257-11ea-8c15-adc2007e8071.PNG)
+
+* Buatlah method regis yang berfungsi untuk menyimpan data inputan ke dalam database dengan script codenya seperti berikut.
+
+  ![27](https://user-images.githubusercontent.com/62317240/87084388-58be5280-c258-11ea-9fc3-56b303aae0e4.PNG)
+
+* Setelah itu tambahkanlah pada file **register.php** dengan script code **action="= base_url('User/regis')?>"**, tujuannya adalah agar method regis di 
+  **Controllers** berfungsi pada menu register.
+
+  ![28](https://user-images.githubusercontent.com/62317240/87085039-688a6680-c259-11ea-99ad-a04838f80c9e.PNG)
+
+* Selanjutnya yaitu membuat flash data. Pertama kali bukalah file **user.php** dari folder **app/Controllers**, setelah itu tambahkanlah script code 
+  **session()-> setFlashdata('message','Registrasi');** seperti berikut.
+
+  ![29](https://user-images.githubusercontent.com/62317240/87085431-1138c600-c25a-11ea-8e12-0f02f10839a9.PNG)
+
+* Kemudian panggilah bagian message yang dibuat pada file **user.php** dan buatlah pada file **login.php**, script code tersebut ini akan menampilkan 
+  pemberitahuan jika registrasi berhasil, masukkan script code seperti gambar berikut.
+
+  ![30](https://user-images.githubusercontent.com/62317240/87085890-d7b48a80-c25a-11ea-9c87-992cb9cc24a8.PNG)
+
+* Lalu bukalah menu register pada **localhost/ci4/public/user/register.php**, maka akan muncul tampilan seperti berikut. Kemudian isilah dengan data 
+  seperti berikut.
+
+ Nama depan = Lionel
+
+ Nama Belakang = Messi
+
+ Email = messi10@gmail.com
+
+ Kata Sandi = messi12345
+
+ Masukkan Lagi Kata Sandi = messi12345
+
+Setelah mengisi data tersebut kemudian klik button Daftar. 
+ 
+
+
+
 
 
 
