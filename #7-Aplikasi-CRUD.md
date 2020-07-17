@@ -59,6 +59,10 @@
 
   ![11](https://user-images.githubusercontent.com/62317240/87709731-e0fba500-c7ce-11ea-94ad-c785cd816546.PNG)
 
+* Tambahkanlah method **updateuser_data($data, $id)** dengan parameter **$data** dan **$id** pada **app/Models/user_model.php** seperti berikut.
+
+  ![29](https://user-images.githubusercontent.com/62317240/87804576-4490db80-c87e-11ea-9c44-68d6115ff9f0.PNG)
+
 * Untuk menambahkan data baru, buatlah tampilan menu **Add User** dengan menambahkan script code seperti berikut.
 
   ![12](https://user-images.githubusercontent.com/62317240/87711631-bced9300-c7d1-11ea-9c8f-9fa92ea28006.PNG)
@@ -82,6 +86,10 @@
   seperti berikut.
 
   ![16](https://user-images.githubusercontent.com/62317240/87774743-2d86c500-c84f-11ea-929b-d0fbaf1b315c.PNG)
+
+* Tambahkanlah method **deleteuser_data($id)** dengan parameter **$id** pada **app/Models/user_model.php** seperti berikut.
+
+  ![30](https://user-images.githubusercontent.com/62317240/87804973-d39df380-c87e-11ea-8dd6-00f81b6ea96f.PNG)
 
 * Tambahkanlah script code berikut pada file **user_view.php** untuk menampilkan **alert** ketika kita akan melakukan penghapusan pada data, apakah yakin 
   atau tidak ingin menghapus data tersebut akan ada pilihan **Yes/No**.
