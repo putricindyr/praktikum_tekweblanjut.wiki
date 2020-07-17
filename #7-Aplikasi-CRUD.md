@@ -44,6 +44,11 @@
 
   ![9](https://user-images.githubusercontent.com/62317240/87708514-11dada80-c7cd-11ea-9893-e4910b649b04.PNG)
 
+* Kemudian hubungkanlah project kali ini dengan project sebelumnya dengan menambah pemanggilan file **user_view.php** ke dalam file **login.php** yang 
+  pada project sebelumnya sudah dibuat, yang nantinya jika berhasil login pada menu **Login Form** maka akan terhubung ke dalam menu **Data User**.
+
+  ![19](https://user-images.githubusercontent.com/62317240/87781732-704e9a00-c85b-11ea-902d-c4013c0983e5.PNG)
+
 * Bukalah lagi file **user_data.php** pada folder **app/Controllers** tambahkan fungsi **save()** dan **update()**, dimana fungsi 
   **save()** adalah sebuah fungsi untuk memanggil data pada menu **Add User** dan fungsi **update()** sendiri adalah fungsi untuk memanggil data pada 
   menu **Edit User** yang akan kita buat pada langkah selanjutnya.
@@ -58,7 +63,8 @@
 
   ![12](https://user-images.githubusercontent.com/62317240/87711631-bced9300-c7d1-11ea-9c8f-9fa92ea28006.PNG)
 
-* Bukalah browser pada PC lalu ketikkanlah **http://localhost/ci4/public/user_data** dan klik pada icon **Add User** maka akan muncul tampilan seperti 
+* Bukalah browser pada PC lalu ketikkanlah **http://localhost/ci4/public/user_data**, namun sebelum itu jangan lupa untuk menghubungkan server dengan 
+  mengetikkan perintah **php spark serve** pada **CMD** kemudian klik pada icon **Add User** maka akan muncul tampilan seperti 
   berikut.
 
   ![13](https://user-images.githubusercontent.com/62317240/87712063-57e66d00-c7d2-11ea-93cb-44d7a277f99c.PNG)
@@ -67,6 +73,69 @@
 
   ![14](https://user-images.githubusercontent.com/62317240/87712653-346ff200-c7d3-11ea-94fe-f2e67bd6f80c.PNG)
 
-* Untuk menguji coba bukalah halaman **http://localhost/ci4/public/user_data** pada browser, kemudian klik icon edit.
+* Untuk menguji coba bukalah halaman **http://localhost/ci4/public/user_data** atau **http://localhost:8080/user_data** pada browser, kemudian klik icon 
+  edit maka akan muncul tampilan menu **Edit User** sebagai berikut.
 
+  ![15](https://user-images.githubusercontent.com/62317240/87769763-4475e900-c848-11ea-8b96-577628558925.PNG)
+
+* Selanjutnya tambahkanlah function **delete()** dalam folder **app/Controllers** pad file **user_data.php** untuk memanggil delete/hapus data 
+  seperti berikut.
+
+  ![16](https://user-images.githubusercontent.com/62317240/87774743-2d86c500-c84f-11ea-929b-d0fbaf1b315c.PNG)
+
+* Tambahkanlah script code berikut pada file **user_view.php** untuk menampilkan **alert** ketika kita akan melakukan penghapusan pada data, apakah yakin 
+  atau tidak ingin menghapus data tersebut akan ada pilihan **Yes/No**.
+
+  ![17](https://user-images.githubusercontent.com/62317240/87780707-75aae500-c859-11ea-9b7b-99e90134753f.PNG)
+
+* Kemudian jalankan **http://localhost/ci4/public/user_data** atau **http://localhost:8080/user_data**pada browser, lalu klik icon delete maka akan 
+  memiliki tampilan seperti berikut.
+
+  ![18](https://user-images.githubusercontent.com/62317240/87780813-ab4fce00-c859-11ea-9371-722032ad9136.PNG)
+
+* Setelah itu cobalah buka halaman **http://localhost:8080** dan loginlah untuk masuk ke menu **Data User** seperti berikut.
+
+  ![20](https://user-images.githubusercontent.com/62317240/87782569-f9b29c00-c85c-11ea-9f56-0168cbfb06f2.PNG)
+
+* Setelah berhasil login maka akan muncul menu **Data User** seperti berikut.
+
+  ![21](https://user-images.githubusercontent.com/62317240/87782683-2ebeee80-c85d-11ea-9770-ebbb62f72e96.PNG)
+
+* Untuk menambah data baru cobalah klik pada icon **Add User** lalu isikan data steelah itu klik save seperti berikut.
+
+  ![22](https://user-images.githubusercontent.com/62317240/87782921-a4c35580-c85d-11ea-8d00-15482ff48178.PNG)
+
+* Maka secara otomatis data baru yang sudah diinput pada langkah sebelumnya akan tertambah pada menu **Data User** seperti berikut.
+
+  ![23](https://user-images.githubusercontent.com/62317240/87783030-dd632f00-c85d-11ea-81fd-fbcc2e1571c6.PNG)
+
+* Untuk mengedit data cobalah klik icon **Edit** maka akan muncul tampilan seperti berikut dan rubahlah pula datanya seperti gambar berikut.
+
+  * Data sebelum di edit.
+    
+    ![24](https://user-images.githubusercontent.com/62317240/87783206-36cb5e00-c85e-11ea-812a-2e46eed18177.PNG)
+
+  * Pengeditan atau perubahan pada data lalu klik update untuk merubah data.
+  
+    ![25](https://user-images.githubusercontent.com/62317240/87783331-71cd9180-c85e-11ea-9a13-44f8b79a3904.PNG)
+
+  * Data sesudah di edit.
+
+    ![26](https://user-images.githubusercontent.com/62317240/87783434-a04b6c80-c85e-11ea-825a-52e6f3317b3d.PNG)
+
+* Untuk menghapus data maka klik pada icon **Delete** pada data yang ingin dihapus, jika data tidak ingin dihapus ketika mumcul alert maka klik pada icon 
+  **No**. Tetapi jika data ingin benar-benar dihapus ketika muncul alert maka kliklah pada icon **Yes**.
+
+  * Data dengan nama **Lala Karmela** sebelum dihapus.
+
+    ![27](https://user-images.githubusercontent.com/62317240/87783731-4303eb00-c85f-11ea-8497-0e8b117a949c.PNG)
+
+  * Data dengan nama **Lala Karmela** yang berhasil dihapus.
+
+    ![28](https://user-images.githubusercontent.com/62317240/87783800-63cc4080-c85f-11ea-851e-c67d33edf080.PNG)
+
+* Referensi pada pengerjaan tugas **https://ilmucoding.com/tutorial-crud-codeigniter-4/**
+
+  **SEKIAN & TERIMA KASIH**
+  
   
